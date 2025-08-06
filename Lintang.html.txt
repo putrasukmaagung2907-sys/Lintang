@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Lintang!</title>
+    
+    <!-- Impor Font dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Poppins:wght@400;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Dasar dan Latar Belakang */
+        body {
+            background: #f8cdda; /* Warna pink dari gambar */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Kontainer utama untuk semua elemen */
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Partikel Bokeh yang Mengambang */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+
+        /* Styling Kue */
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 260px; /* Tinggi disesuaikan untuk 3 lapis */
+            margin-bottom: 20px;
+        }
+
+        .plate {
+            width: 320px;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+        }
+
+        /* Lapisan Kue (2D) - 3 Lapis */
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px 10px 5px 5px;
+            opacity: 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .layer-1 { /* Paling Bawah */
+            width: 260px;
+            height: 80px;
+            background: #fefae0; /* Kuning Pucat */
+            bottom: 10px;
+        }
+        .layer-2 {
+            width: 220px;
+            height: 70px;
+            background: #cce5de; /* Mint */
+            bottom: 90px;
+        }
+        .layer-3 { /* Paling Atas */
+            width: 180px;
+            height: 60px;
+            background: #a6c1ee; /* Biru Pucat */
+            bottom: 160px;
+        }
+        
+        /* Icing Putih Meleleh (2D) */
+        .icing {
+            position: absolute;
+            width: 180px;
+            top: 40px; 
+            left: 50%;
+            transform: translateX(-50%);
+            height: 0; /* Awalnya tinggi 0 */
+            background: #fff;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            opacity: 0; 
+        }
+        .icing::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background-image: 
+                radial-gradient(circle at 15% 100%, transparent 12px, #fff 12.5px),
+                radial-gradient(circle at 85% 100%, transparent 12px, #fff 12.5px);
+            background-size: 50% 100%;
+            background-repeat: no-repeat;
+            bottom: -14px;
+        }
+
+        /* Styling Lilin */
+        .candle {
+            width: 12px;
+            height: 60px;
+            background: #fff;
+            border: 2px solid #f08080;
+            position: absolute;
+            bottom: 220px; 
+            left: 50%;
+            transform: translateX(-50%) translateY(100px); 
+            opacity: 0;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flame {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 22px;
+            background-color: #fef301;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0;
+        }
+        
+        /* Styling Pesan Ucapan */
+        .message {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease-out 0.7s, transform 1.2s ease-out 0.7s;
+            height: 140px; /* Beri ruang untuk semua teks */
+        }
+        .message h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.5em; /* Disesuaikan agar pas satu baris */
+            color: #d90429;
+            text-shadow: 0 2px 5px rgba(255,255,255,0.5);
+            margin: 0;
+            white-space: nowrap; /* Memaksa teks tetap satu baris */
+        }
+        .message h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.1em; /* Font lebih kecil untuk nama */
+            color: #2b2d42;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        .message .age {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2em;
+            font-weight: 700;
+            color: #2b2d42;
+            margin-top: 10px;
+        }
+
+        /* Styling Tombol */
+        .button-wrapper {
+            position: relative;
+            height: 60px;
+            z-index: 10;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #fff;
+            background: #ef476f;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        button:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        #lightCandleButton {
+            display: none;
+        }
+
+        /* KELAS Pemicu Animasi */
+        .start-animation .plate { animation: pop-in 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
+        .start-animation .layer-1 { animation: pop-in-layer 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.6s forwards; }
+        .start-animation .layer-2 { animation: pop-in-layer 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 1.2s forwards; }
+        .start-animation .layer-3 { animation: pop-in-layer 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 1.8s forwards; }
+        .start-animation .icing { animation: drip 1s ease-out 2.6s forwards; }
+        .start-animation .candle { animation: candle-appear 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 3.4s forwards; }
+        
+        .light-it-up .flame { animation: lightUp 0.5s ease-in forwards, flicker 1.5s infinite alternate 0.5s; }
+        .light-it-up .message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframes untuk Animasi */
+        @keyframes pop-in {
+            to { opacity: 1; }
+        }
+        @keyframes pop-in-layer {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        @keyframes drip {
+            from { opacity: 1; height: 0; }
+            to { opacity: 1; height: 30px; }
+        }
+        @keyframes candle-appear {
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        @keyframes lightUp {
+            to { opacity: 1; box-shadow: 0 0 15px 5px rgba(254, 243, 1, 0.7); }
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-48%) scale(1.1, 0.9); opacity: 0.9; }
+            100% { transform: translateX(-52%) scale(0.95, 1.05); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles"></div>
+
+    <div class="container" id="mainContainer">
+        
+        <!-- Kue Ulang Tahun (tersembunyi) -->
+        <div class="cake-container">
+            <div class="plate"></div>
+            <div class="layer layer-1"></div>
+            <div class="layer layer-2"></div>
+            <div class="layer layer-3"></div>
+            <div class="icing"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+        
+        <!-- Wrapper untuk Tombol -->
+        <div class="button-wrapper">
+            <button id="startButton">Buat Kejutan!</button>
+            <button id="lightCandleButton">Nyalakan Lilin</button>
+        </div>
+
+        <!-- Pesan Ucapan (tersembunyi) -->
+        <div class="message">
+            <h1>Selamat Ulang Tahun</h1>
+            <h2>Lintang Cinta Rigel Maharani</h2>
+            <p class="age">20</p>
+        </div>
+    </div>
+
+    <script>
+        // Mendapatkan elemen yang diperlukan
+        const startButton = document.getElementById('startButton');
+        const lightCandleButton = document.getElementById('lightCandleButton');
+        const mainContainer = document.getElementById('mainContainer');
+        const particlesContainer = document.querySelector('.particles');
+        const particleCount = 50; // Jumlah partikel
+
+        // Membuat partikel bokeh secara dinamis
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 20 + 5; // Ukuran acak
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.left = `${Math.random() * 100}vw`; // Posisi horizontal acak
+            particle.style.animationDelay = `${Math.random() * 20}s`; // Delay animasi acak
+            particle.style.animationDuration = `${Math.random() * 10 + 10}s`; // Durasi animasi acak
+            
+            if (Math.random() > 0.5) {
+                particle.style.background = 'rgba(239, 71, 111, 0.5)';
+            }
+
+            particlesContainer.appendChild(particle);
+        }
+
+        // Event listener untuk tombol pertama
+        startButton.addEventListener('click', () => {
+            startButton.style.display = 'none';
+            mainContainer.classList.add('start-animation');
+
+            // Tampilkan tombol kedua setelah animasi kue selesai
+            setTimeout(() => {
+                lightCandleButton.style.display = 'block';
+            }, 4200); 
+        });
+
+        // Event listener untuk tombol kedua
+        lightCandleButton.addEventListener('click', () => {
+            lightCandleButton.style.display = 'none';
+            mainContainer.classList.add('light-it-up');
+        });
+    </script>
+
+</body>
+</html>
